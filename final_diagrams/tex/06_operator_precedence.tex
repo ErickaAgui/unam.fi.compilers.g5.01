@@ -1,0 +1,24 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{jac}{HTML}{73539E}
+\definecolor{ink}{HTML}{354052}
+\tikzset{>=Stealth,state/.style={draw=jac,fill=jac!7,rounded corners=5pt,align=center,minimum width=48mm,minimum height=10mm,inner sep=5pt,font=\small},action/.style={state,fill=white},decision/.style={draw=jac,fill=jac!7,diamond,aspect=2.5,inner sep=2pt,align=center,font=\small},success/.style={state,draw=teal!75!black,fill=teal!7},failure/.style={state,draw=red!70!black,fill=red!5},arrow/.style={->,thick,draw=ink},note/.style={align=center,font=\footnotesize,text=ink}}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm,font=\small]
+
+\node[state] (a) {\texttt{atom}: literals, names, calls, grouping};
+\node[action,below=of a] (b) {\texttt{unary}: $!$, $-$, $+$};
+\node[action,below=of b] (c) {\texttt{multiplicative}: $*$, $/$, \%};
+\node[action,below=of c] (d) {\texttt{additive}: $+$, $-$};
+\node[action,below=of d] (e) {\texttt{comparison}: $<$, $\leq$, $>$, $\geq$};
+\node[action,below=of e] (f) {\texttt{equality}: \texttt{==}, \texttt{!=}};
+\node[action,below=of f] (g) {\texttt{and\_expr}: \texttt{\&\&}};
+\node[state,below=of g] (h) {\texttt{or\_expr}: \texttt{||}};
+\draw[arrow] ([xshift=-9mm]a.west)--node[left,align=center]{Decreasing\\precedence}([xshift=-9mm]h.west);
+\node[note,above=2mm of a] {Highest precedence};\node[note,below=2mm of h] {Lowest precedence};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g,g/h}{\draw[arrow] (\u)--(\v);}
+
+\end{tikzpicture}
+\end{document}
