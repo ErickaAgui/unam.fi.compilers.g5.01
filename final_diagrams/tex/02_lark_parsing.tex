@@ -14,7 +14,7 @@
 \node[decision,below=of c] (d) {Valid syntax?};
 \node[success,below left=12mm and 5mm of d] (e) {Lark Tree\\Ready for semantic checking};
 \node[failure,below right=12mm and 5mm of d] (f) {UnexpectedInput\\Parsing error with line};
-\draw[arrow] (a.south)|-(c.west);\draw[arrow] (b.south)|-(c.east);\draw[arrow] (c)--(d);\draw[arrow] (d.west)-|node[pos=.25,above]{Yes}(e.north);\draw[arrow] (d.east)-|node[pos=.25,above]{No}(f.north);
+\draw[arrow] (a.south) -- ++(0,-6mm) -| ([xshift=-18mm]c.north);\draw[arrow] (b.south) -- ++(0,-6mm) -| ([xshift=18mm]c.north);\draw[arrow] (c)--(d);\draw[arrow] (d.west)-|node[pos=.25,above]{Yes}(e.north);\draw[arrow] (d.east)-|node[pos=.25,above]{No}(f.north);
 
 \end{tikzpicture}
 \end{document}

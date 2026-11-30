@@ -13,13 +13,13 @@
 \node[action,below=of b] (c) {Static semantic checking};
 \node[action,below=of c] (d) {Execute program};
 \node[success,below=of d] (e) {Successful Result};
-\node[failure,right=20mm of b] (x) {Parsing error\\Malformed source};
-\node[failure,right=20mm of c] (y) {Semantic error\\Undeclared identifier / type mismatch};
-\node[failure,right=20mm of d] (z) {Runtime error\\Division by zero / step limit};
-\node[state,below=of z] (f) {Failed Result\\Phase and source-line message};
+\node[failure,text width=53mm,right=20mm of b] (x) {Parsing error\\Malformed source};
+\node[failure,text width=53mm,right=20mm of c] (y) {Semantic error\\Undeclared identifier /\\type mismatch};
+\node[failure,text width=53mm,right=20mm of d] (z) {Runtime error\\Division by zero / step limit};
+\node[state,text width=53mm,below=of z] (f) {Failed Result\\Phase and source-line message};
 \foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[arrow] (\u)--(\v);}
 \foreach \u/\v in {b/x,c/y,d/z}{\draw[arrow] (\u)--(\v);}
-\draw[arrow] (z)--(f);\draw[arrow] (x.east)--++(8mm,0)|-(f.east);\draw[arrow] (y.east)--++(5mm,0)|-(f.east);
+\draw[arrow] (z)--(f);\coordinate (bus) at ([xshift=9mm]x.east);\draw[arrow] (x.east)--(bus)|-(f.east);\draw[thick,draw=ink] (y.east)--(y.east -| bus);
 
 \end{tikzpicture}
 \end{document}
