@@ -1,0 +1,24 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{jac}{HTML}{73539E}
+\definecolor{ink}{HTML}{354052}
+\tikzset{>=Stealth,state/.style={draw=jac,fill=jac!7,rounded corners=5pt,align=center,minimum width=48mm,minimum height=10mm,inner sep=5pt,font=\small},action/.style={state,fill=white},decision/.style={draw=jac,fill=jac!7,diamond,aspect=2.5,inner sep=2pt,align=center,font=\small},success/.style={state,draw=teal!75!black,fill=teal!7},failure/.style={state,draw=red!70!black,fill=red!5},arrow/.style={->,thick,draw=ink},note/.style={align=center,font=\footnotesize,text=ink}}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm,font=\small]
+
+\node[state] (a) {Validated parse tree};
+\node[action,below=of a] (b) {Initialize interpreter\\Global frame and function registry};
+\node[action,below=of b] (c) {Execute top-level statements};
+\node[decision,below=of c] (d) {\texttt{main()} present?};
+\node[action,below=of d] (e) {Call \texttt{main()}\\Create function frame};
+\node[success,below=of e] (f) {Join printed output\\Return result and global symbols};
+\node[note,right=17mm of b,text width=42mm] (n) {Execution operations:\\Declarations and assignments\\Expression evaluation\\Branches and loops\\Function calls and returns};
+\node[note,right=17mm of e,text width=42mm] (m) {Safeguards:\\Step limit: 100,000 (default)\\Call depth limit: 64};
+\foreach \x/\y in {a/b,b/c,c/d,e/f}{\draw[arrow] (\x)--(\y);}
+\draw[arrow] (d)--node[left]{Yes}(e);\draw[arrow] (d.west)--++(-13mm,0) node[above]{No}|-(f.west);
+\draw[dashed,draw=ink] (b.east)--(n.west);\draw[dashed,draw=ink] (e.east)--(m.west);
+
+\end{tikzpicture}
+\end{document}

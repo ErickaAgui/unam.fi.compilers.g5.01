@@ -1,0 +1,24 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{jac}{HTML}{73539E}
+\definecolor{ink}{HTML}{354052}
+\tikzset{>=Stealth,state/.style={draw=jac,fill=jac!7,rounded corners=5pt,align=center,minimum width=48mm,minimum height=10mm,inner sep=5pt,font=\small},action/.style={state,fill=white},decision/.style={draw=jac,fill=jac!7,diamond,aspect=2.5,inner sep=2pt,align=center,font=\small},success/.style={state,draw=teal!75!black,fill=teal!7},failure/.style={state,draw=red!70!black,fill=red!5},arrow/.style={->,thick,draw=ink},note/.style={align=center,font=\footnotesize,text=ink}}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm,font=\small]
+
+\node[state] (a) {Generated parse tree};
+\node[action,below=of a] (b) {Register function signatures\\Initialize global scope};
+\node[action,below=of b] (c) {Check top-level statements};
+\node[action,below=of c] (d) {For each function: create local frame\\Declare typed parameters and check body};
+\node[action,below=of d] (e) {Validate names, types and scopes\\Conditions, arguments and returns};
+\node[decision,below=of e] (f) {All checks pass?};
+\node[success,below=of f] (g) {Return global symbols\\Allow execution};
+\node[failure,right=18mm of f] (h) {Semantic error\\Stop before execution};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f}{\draw[arrow] (\x)--(\y);}
+\draw[arrow] (f)--node[left]{Yes}(g);\draw[arrow] (f)--node[above]{No}(h);
+\node[note,right=9mm of d,text width=36mm] {Nested blocks use linked frames.\\Expression types are inferred during checks.};
+
+\end{tikzpicture}
+\end{document}
