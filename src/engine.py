@@ -1,4 +1,4 @@
-"""Lark-powered syntax analysis, SDT validation and bounded AST interpreter.
+"""Lark-powered syntax analysis, SDT validation and bounded parse-tree interpreter.
 The separate historic RPLY lexer remains in LexicalAnalyzer.py for comparison.
 This final pipeline uses Lark's LALR lexer+parser (one grammar source).
 """
@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 import ast as pyast
 import operator
-import re
+
 from lark import Lark, Tree, Token, UnexpectedInput
 
 GRAMMAR = Path(__file__).with_name('jacaranda.lark')
@@ -49,11 +49,19 @@ class Frame:
         raise JacarandaError('SDT',f"Variable '{name}' is not declared",line)
 
 def coerce(dest, v, line):
-    if dest=='void':raise JacarandaError('SDT','void cannot be a variable type',line)
-    if dest==v.type:return Value(dest,v.value)
-    if dest in ('float','double') and v.type=='int':return Value(dest,float(v.value))
-    if dest=='double' and v.type=='float':return Value(dest,float(v.value))
-    raise JacarandaError('SDT',f'Type mismatch: cannot assign {v.type} to {dest}',line)
+    if dest == 'void':
+        raise JacarandaError('SDT', 'void cannot be a variable type', line)
+
+    if dest == v.type:
+        return Value(dest, v.value)
+
+    if dest in ('float', 'double') and v.type == 'int':
+        return Value(dest, None if v.value is None else float(v.value))
+
+    if dest == 'double' and v.type == 'float':
+        return Value(dest, None if v.value is None else float(v.value))
+
+    raise JacarandaError('SDT', f'Type mismatch: cannot assign {v.type} to {dest}', line)
 
 def tname(node):return str(node.data) if isinstance(node,Tree) else str(node)
 def line(node):return getattr(getattr(node,'meta',None),'line',getattr(node,'line',1))
@@ -263,15 +271,6 @@ def parse(source):
     try:return PARSER.parse(source)
     except UnexpectedInput as exc:
         raise JacarandaError('Parsing',str(exc).split('\n')[0],getattr(exc,'line',1)) from exc
-
-def run(source,max_steps=100000):
-    try:
-        tree=parse(source)
-        engine=Interpreter(tree,max_steps=max_steps)
-        output=engine.execute()
-        return Result(True,'success','OK',output,tree,engine.global_scope.vars)
-    except JacarandaError as exc:
-        return Result(False,exc.phase,str(exc))
 
 # Final public pipeline: parse -> static SDT -> interpret.
 def run(source,max_steps=100000):
