@@ -1,0 +1,26 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{jac}{HTML}{73539E}
+\definecolor{ink}{HTML}{354052}
+\tikzset{>=Stealth,state/.style={draw=jac,fill=jac!7,rounded corners=5pt,align=center,minimum width=48mm,minimum height=10mm,inner sep=5pt,font=\small},action/.style={state,fill=white},decision/.style={draw=jac,fill=jac!7,diamond,aspect=2.5,inner sep=2pt,align=center,font=\small},success/.style={state,draw=teal!75!black,fill=teal!7},failure/.style={state,draw=red!70!black,fill=red!5},arrow/.style={->,thick,draw=ink},note/.style={align=center,font=\footnotesize,text=ink}}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm,font=\small]
+
+\node[state] (a) {Source code: GUI or CLI};
+\node[action,below=of a] (b) {Lark tokenization and LALR parsing\\\texttt{engine.parse()}};
+\node[decision,below=of b] (c) {Parsing succeeds?};
+\node[action,below=of c] (d) {Generated parse tree\\Static SDT: \texttt{SemanticChecker.check()}};
+\node[decision,below=of d] (e) {Semantics valid?};
+\node[action,below=of e] (f) {Tree-walking execution\\\texttt{Interpreter.execute()}};
+\node[decision,below=of f] (g) {Execution succeeds?};
+\node[success,below=of g] (h) {Result: output and global symbols};
+\node[failure,right=20mm of c] (x) {Parsing error};
+\node[failure,right=20mm of e] (y) {Semantic error};
+\node[failure,right=20mm of g] (z) {Runtime error};
+\draw[arrow] (a)--(b);\draw[arrow] (b)--(c);\draw[arrow] (c)--node[left]{Yes}(d);\draw[arrow] (d)--(e);\draw[arrow] (e)--node[left]{Yes}(f);\draw[arrow] (f)--(g);\draw[arrow] (g)--node[left]{Yes}(h);
+\draw[arrow] (c)--node[above]{No}(x);\draw[arrow] (e)--node[above]{No}(y);\draw[arrow] (g)--node[above]{No}(z);
+
+\end{tikzpicture}
+\end{document}

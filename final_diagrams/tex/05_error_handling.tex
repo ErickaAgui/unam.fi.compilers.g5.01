@@ -1,0 +1,25 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{jac}{HTML}{73539E}
+\definecolor{ink}{HTML}{354052}
+\tikzset{>=Stealth,state/.style={draw=jac,fill=jac!7,rounded corners=5pt,align=center,minimum width=48mm,minimum height=10mm,inner sep=5pt,font=\small},action/.style={state,fill=white},decision/.style={draw=jac,fill=jac!7,diamond,aspect=2.5,inner sep=2pt,align=center,font=\small},success/.style={state,draw=teal!75!black,fill=teal!7},failure/.style={state,draw=red!70!black,fill=red!5},arrow/.style={->,thick,draw=ink},note/.style={align=center,font=\footnotesize,text=ink}}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm,font=\small]
+
+\node[state] (a) {\texttt{engine.run(source)}};
+\node[action,below=of a] (b) {Parse source};
+\node[action,below=of b] (c) {Static semantic checking};
+\node[action,below=of c] (d) {Execute program};
+\node[success,below=of d] (e) {Successful Result};
+\node[failure,text width=53mm,right=20mm of b] (x) {Parsing error\\Malformed source};
+\node[failure,text width=53mm,right=20mm of c] (y) {Semantic error\\Undeclared identifier /\\type mismatch};
+\node[failure,text width=53mm,right=20mm of d] (z) {Runtime error\\Division by zero / step limit};
+\node[state,text width=53mm,below=of z] (f) {Failed Result\\Phase and source-line message};
+\foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[arrow] (\u)--(\v);}
+\foreach \u/\v in {b/x,c/y,d/z}{\draw[arrow] (\u)--(\v);}
+\draw[arrow] (z)--(f);\coordinate (bus) at ([xshift=9mm]x.east);\draw[arrow] (x.east)--(bus)|-(f.east);\draw[thick,draw=ink] (y.east)--(y.east -| bus);
+
+\end{tikzpicture}
+\end{document}

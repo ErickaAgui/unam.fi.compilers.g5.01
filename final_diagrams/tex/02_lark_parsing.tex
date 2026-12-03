@@ -1,0 +1,20 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{jac}{HTML}{73539E}
+\definecolor{ink}{HTML}{354052}
+\tikzset{>=Stealth,state/.style={draw=jac,fill=jac!7,rounded corners=5pt,align=center,minimum width=48mm,minimum height=10mm,inner sep=5pt,font=\small},action/.style={state,fill=white},decision/.style={draw=jac,fill=jac!7,diamond,aspect=2.5,inner sep=2pt,align=center,font=\small},success/.style={state,draw=teal!75!black,fill=teal!7},failure/.style={state,draw=red!70!black,fill=red!5},arrow/.style={->,thick,draw=ink},note/.style={align=center,font=\footnotesize,text=ink}}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm,font=\small]
+
+\node[state] (a) {\texttt{jacaranda.lark}\\Grammar and terminals};
+\node[state,right=15mm of a] (b) {Source code};
+\node[action,below=15mm of $(a)!0.5!(b)$] (c) {Lark LALR parser\\Token recognition and grammar matching};
+\node[decision,below=of c] (d) {Valid syntax?};
+\node[success,below left=12mm and 5mm of d] (e) {Lark Tree\\Ready for semantic checking};
+\node[failure,below right=12mm and 5mm of d] (f) {UnexpectedInput\\Parsing error with line};
+\draw[arrow] (a.south) -- ++(0,-6mm) -| ([xshift=-18mm]c.north);\draw[arrow] (b.south) -- ++(0,-6mm) -| ([xshift=18mm]c.north);\draw[arrow] (c)--(d);\draw[arrow] (d.west)-|node[pos=.25,above]{Yes}(e.north);\draw[arrow] (d.east)-|node[pos=.25,above]{No}(f.north);
+
+\end{tikzpicture}
+\end{document}
